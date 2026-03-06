@@ -2,84 +2,180 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>自己紹介 - 古暮 大雅</title>
+<title>古暮 大雅 - スタンド使い紹介</title>
 
 <style>
 body{
-    background: linear-gradient(45deg,#3b0066,#000000,#660000);
+    background: linear-gradient(45deg, #24004a, #000000);
     color:white;
-    font-family: "Impact","Arial Black",sans-serif;
-    text-align:center;
+    font-family:"Impact","Arial Black",sans-serif;
     margin:0;
-    padding:0;
+    overflow-x:hidden;
 }
 
-.container{
-    margin-top:80px;
-}
-
+/* 見出し */
 h1{
-    font-size:60px;
-    letter-spacing:5px;
-    text-shadow:4px 4px 0px black, 0 0 20px purple;
+    font-size:70px;
+    text-align:center;
+    margin-top:50px;
+    letter-spacing:6px;
+    text-shadow:5px 5px black,0 0 20px purple;
 }
-
 .subtitle{
-    font-size:28px;
-    color:#ffcc00;
+    text-align:center;
+    font-size:26px;
+    color:#ffd700;
 }
 
+/* カード */
 .card{
-    background:rgba(0,0,0,0.6);
-    border:4px solid white;
-    display:inline-block;
+    width:500px;
+    margin:40px auto;
     padding:30px;
-    margin-top:30px;
-    width:350px;
+    background:rgba(0,0,0,0.75);
+    border:4px solid white;
+    box-shadow:0 0 20px #5500ff;
 }
 
-.stat{
-    margin:10px 0;
+.stat{ font-size:22px; margin:12px 0; }
+
+/* ゴゴゴゴアニメ */
+.gogo{
+    position:fixed;
+    top:20%;
+    left:-200px;
+    font-size:140px;
+    color:rgba(255,255,255,0.03);
+    transform:rotate(-15deg);
+    animation: gogoMove 6s linear infinite;
+}
+@keyframes gogoMove{
+    0%{left:-300px;}
+    100%{left:120%;}
+}
+
+/* 能力表 */
+.table{
+    width:100%;
+    text-align:center;
+    border-collapse:collapse;
+}
+.table th, .table td{
+    border:2px solid white;
+    padding:10px;
     font-size:20px;
 }
 
-.gogo{
-    position:fixed;
-    font-size:120px;
-    color:rgba(255,255,255,0.05);
-    top:40%;
-    left:10%;
-    transform:rotate(-10deg);
+/* スタンドシルエット（簡易） */
+.stand-img{
+    width:200px;
+    height:300px;
+    background:linear-gradient(#5fffff,#0044ff);
+    margin:20px auto;
+    clip-path: polygon(50% 0%, 65% 20%, 55% 40%, 70% 60%, 50% 100%, 30% 60%, 45% 40%, 35% 20%);
+    box-shadow:0 0 20px #33ccff;
 }
 
-</style>
-</head>
+/* 時止め黒フェード */
+#timeStop{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    background:black;
+    opacity:0;
+    pointer-events:none;
+    transition:0.4s;
+    z-index:999;
+}
+.time-text{
+    position:absolute;
+    top:40%; left:50%;
+    transform:translate(-50%, -50%);
+    font-size:70px;
+    color:white;
+    opacity:0;
+    text-shadow:0 0 20px #00ffff;
+}
 
+/* ボタン */
+.btn{
+    margin-top:20px;
+    display:inline-block;
+    padding:15px 30px;
+    font-size:24px;
+    border:3px solid white;
+    background:black;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+.btn:hover{
+    background:white;
+    color:black;
+}
+</style>
+
+</head>
 <body>
 
-<div class="gogo">ゴゴゴゴ</div>
-
-<div class="container">
+<div class="gogo">ゴゴゴゴゴ</div>
 
 <h1>古暮 大雅</h1>
-<div class="subtitle">Kogure Taiga</div>
+<div class="subtitle">KOGURE TAIGA - STAND USER</div>
 
 <div class="card">
 
-<div class="stat">年齢：？？？</div>
-<div class="stat">特技：未知</div>
-<div class="stat">能力：無限の可能性</div>
-<div class="stat">スタンド：？？？</div>
+<div class="stat">年齢：16</div>
+<div class="stat">特技：書道</div>
+<div class="stat">スタンド：スタープラチナ（STAR PLATINUM）</div>
 
-<p>
-はじめましてッ！<br>
-俺の名は <b>古暮 大雅</b>。<br>
-まだ見ぬ冒険と運命に向かって進む者だッ！
+<div class="stand-img"></div>
+
+<p style="text-align:center; font-size:22px;">
+俺の名は<b>古暮 大雅</b>。<br>
+鍛え抜かれた集中力と精神力で書を極める者…<br>
+そして俺のスタンドは――<br>
+<b>「スタープラチナ」</b>ッ！
 </p>
 
+<h2 style="text-align:center; margin-top:30px;">スタンド能力ステータス</h2>
+
+<table class="table">
+<tr><th>破壊力</th><td>A</td></tr>
+<tr><th>スピード</th><td>A</td></tr>
+<tr><th>射程距離</th><td>C</td></tr>
+<tr><th>持続力</th><td>B</td></tr>
+<tr><th>精密動作性</th><td>A</td></tr>
+<tr><th>成長性</th><td>B</td></tr>
+</table>
+
+<div style="text-align:center;">
+    <button class="btn" onclick="stopTime()">時を止める</button>
 </div>
 
 </div>
+
+<!-- 時止め演出 -->
+<div id="timeStop">
+    <div class="time-text" id="timeText">ザ・ワールド！</div>
+</div>
+
+<script>
+function stopTime(){
+    const screen = document.getElementById("timeStop");
+    const text = document.getElementById("timeText");
+
+    // 黒画面とザ・ワールド
+    screen.style.opacity = 1;
+    setTimeout(()=>{ text.style.opacity = 1; }, 300);
+
+    // 時間経過後、解除
+    setTimeout(()=>{
+        text.style.opacity = 0;
+        screen.style.opacity = 0;
+    }, 2000);
+}
+</script>
 
 </body>
 </html>
